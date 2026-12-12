@@ -18,9 +18,11 @@ interface Props {
   page?: string;
   title?: string;
   description?: string;
+  /** False for pages that exist in one language only (the CV): no hreflang alternates. */
+  translated?: boolean;
 }
 
-const { lang, page = '', title, description } = Astro.props;
+const { lang, page = '', title, description, translated = true } = Astro.props;
 const s = ui[lang];
 const site = Astro.site!;
 const paths = { en: pagePath('en', page), ar: pagePath('ar', page) };
@@ -38,9 +40,13 @@ const ogImage = new URL('/og.png', site).href;
     <title>{metaTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={new URL(paths.en, site).href} />
-    <link rel="alternate" hreflang="ar" href={new URL(paths.ar, site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(paths.en, site).href} />
+    {translated && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(paths.en, site).href} />
+        <link rel="alternate" hreflang="ar" href={new URL(paths.ar, site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(paths.en, site).href} />
+      </>
+    )}
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b0d10" />
     <script is:inline define:vars={{ themes, key: THEME_KEY }}>

@@ -42,8 +42,8 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    // The CV used to be a PDF; it is now a page built from the site content.
-    if (url.pathname === '/Jameel_Sawafta_CV.pdf') {
+    // The CV used to be a PDF, and had an Arabic copy; now there is one English page.
+    if (['/Jameel_Sawafta_CV.pdf', '/ar/cv', '/ar/cv/'].includes(url.pathname)) {
       return Response.redirect(`https://${APEX}/cv/`, 301);
     }
 

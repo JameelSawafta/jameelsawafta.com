@@ -42,7 +42,7 @@ export const profile = {
   ] as T[],
 };
 
-/** Short professional summary used at the top of the CV page (/cv and /ar/cv). */
+/** Short professional summary used at the top of the CV page (/cv, English only). */
 export const cvSummary: T = {
   en: 'Software engineer at Foothill Technology Solutions (Restaurant365 client), building production backend services with C#, .NET, Java, Spring Boot and PostgreSQL, and Model Context Protocol (MCP) integrations for AI tools. Open-source contributor to GPUI, the UI framework behind the Zed editor, and author of three published dwm patches. Arch Linux user focused on Rust and systems programming.',
   ar: `مهندس برمجيات في Foothill Technology Solutions لصالح Restaurant365، أطوّر خدمات خلفية تعمل في بيئة الإنتاج باستخدام C# و${LRM}.NET وJava وSpring Boot وPostgreSQL، وتكاملات Model Context Protocol (MCP) لأدوات الذكاء الاصطناعي. مساهم في GPUI، إطار الواجهات الذي بُني عليه محرر Zed، ومؤلف ثلاث إضافات منشورة لـdwm. أستخدم Arch Linux وأركّز على Rust وبرمجة الأنظمة.`,

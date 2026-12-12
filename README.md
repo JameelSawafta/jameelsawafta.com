@@ -25,7 +25,7 @@ To feature a new repository, add an entry to `featured` with its `owner/name`: s
 
 Keyboard shortcuts (dwm style) live in the script in `src/components/Header.astro`: `1`–`6` jump to the numbered sections, `j` / `k` move to the next / previous section, `g` / `G` go to the top / bottom. The footer shows this hint only on devices with a mouse and keyboard.
 
-The CV lives at `/cv/` and `/ar/cv/` (`src/components/CvPage.astro`). It is built from the same content as the home page, so there is no separate PDF to keep in sync: open the page and use **Print / Save as PDF** (A4, the print styles hide everything but the sheet). Experience items with `kind: 'work'` go under Experience, `kind: 'education'` under Education.
+The CV lives at `/cv/` (`src/components/CvPage.astro`), in English only; the Arabic site links to it too. It is built from the same content as the home page, so there is no separate PDF to keep in sync: open the page and use **Print / Save as PDF** (A4, the print styles hide everything but the sheet). Experience items with `kind: 'work'` go under Experience, `kind: 'education'` under Education.
 
 `:` (or the **terminal** button in the footer) opens a small fake shell (`src/components/Terminal.astro`) with commands like `help`, `whoami`, `neofetch`, `ls`, `cat <project>`, `oss`, `skills`, `contact`, `cd <section>`, `cv` and `lang`. It prints only data from `src/content/site.ts`, built into the page; nothing is fetched. Add a command by adding an entry to the `commands` object.
 

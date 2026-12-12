@@ -9,30 +9,23 @@ import { achievements, cvSummary, experience, featured, openSource, profile, ski
 import { ui } from '../content/ui';
 import { rich } from '../lib/bidi';
 import { formatDate, github } from '../lib/github';
-import { cvPath, pagePath } from '../lib/paths';
+import { pagePath } from '../lib/paths';
 
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
+// The CV is English only (the Arabic site links here too).
+const lang: Lang = 'en';
 const s = ui[lang];
-const other: Lang = lang === 'en' ? 'ar' : 'en';
 const work = experience.filter((e) => e.kind === 'work');
 const education = experience.filter((e) => e.kind === 'education');
 const prs = github.pullRequests;
-const site = new URL(Astro.site!).host;
 ---
 
-<Layout lang={lang} page="cv/" title={s.cv.title} description={s.cv.description}>
+<Layout lang={lang} page="cv/" title={s.cv.title} description={s.cv.description} translated={false}>
   <div class="cv-toolbar">
     <a class="link-arrow cv-back" href={pagePath(lang)}>
       <Icon name="arrow" size={16} class="cv-back-icon" />
       {s.cv.back}
     </a>
     <div class="cv-actions">
-      <a class="lang-switch" href={cvPath(other)} hreflang={other} lang={other}>
-        {s.switchLabel}
-      </a>
       <button class="btn btn-primary cv-print" type="button">
         <Icon name="printer" size={16} />
         {s.cv.print}
@@ -47,24 +40,16 @@ const site = new URL(Astro.site!).host;
       <ul class="cv-contact">
         <li>{profile.location[lang]}</li>
         <li>
-          <a href={`mailto:${profile.email}`} dir="ltr">
-            {profile.email}
-          </a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </li>
         <li>
-          <a href={`https://${site}`} dir="ltr">
-            {site}
-          </a>
+          <a href={Astro.site!.href}>Website</a>
         </li>
         <li>
-          <a href={profile.links.github} dir="ltr">
-            github.com/{profile.github}
-          </a>
+          <a href={profile.links.github}>GitHub</a>
         </li>
         <li>
-          <a href={profile.links.linkedin} dir="ltr">
-            linkedin.com/in/jameelsawafta
-          </a>
+          <a href={profile.links.linkedin}>LinkedIn</a>
         </li>
       </ul>
     </header>
@@ -372,13 +357,31 @@ const site = new URL(Astro.site!).host;
   }
 
   @media print {
+    /* Only a page number in the footer. Filling a margin box also turns off the browser's own
+       header and footer (date, title, URL) in Chromium browsers. */
     @page {
       size: A4;
-      margin: 13mm 14mm;
+      margin: 13mm 14mm 14mm;
+      background: #fff;
+
+      @top-left {
+        content: '';
+      }
+
+      @bottom-right {
+        content: counter(page) ' / ' counter(pages);
+        direction: ltr;
+        font-family: 'IBM Plex Sans Variable', system-ui, sans-serif;
+        font-size: 8pt;
+        color: #57606a;
+      }
     }
 
+    /* White paper even when "Background graphics" is on (global.css sets a dark body). */
+    :global(html),
     :global(body) {
-      background: #fff;
+      background: #fff !important;
+      color-scheme: light;
     }
 
     :global(body::before),

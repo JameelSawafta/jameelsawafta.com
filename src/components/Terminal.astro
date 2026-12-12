@@ -24,7 +24,7 @@ const data = {
   email: profile.email,
   github: profile.links.github,
   linkedin: profile.links.linkedin,
-  cv: cvPath(lang),
+  cv: cvPath,
   otherLang: { code: other, href: pagePath(other) },
   sections: Object.keys(ui.en.nav).concat('activity'),
   themes: Object.fromEntries(Object.entries(themes).map(([name, t]) => [name, t.bg])),
