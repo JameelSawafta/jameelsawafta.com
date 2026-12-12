@@ -66,8 +66,9 @@ const s = ui[lang];
       <Picture
         src={photo}
         formats={['avif', 'webp']}
-        widths={[160, 240, 400]}
-        sizes="(min-width: 880px) 360px, 120px"
+        widths={[240, 340, 520, 704, 880]}
+        sizes="(min-width: 880px) 340px, 112px"
+        quality={88}
         alt={s.hero.photoAlt}
         loading="eager"
         fetchpriority="high"

@@ -648,6 +648,10 @@ code {
     align-items: stretch;
     gap: 0.9rem;
     position: relative;
+    /* The source photo is small; keeping it at this size keeps it sharp. */
+    width: 100%;
+    max-width: 340px;
+    justify-self: center;
   }
 
   .photo-frame {
