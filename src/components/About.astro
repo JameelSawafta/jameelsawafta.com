@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+import { bio, facts, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+---
+
+<section id="about" class="section container" aria-labelledby="about-title">
+  <SectionHead index={1} id="about" title={s.sections.about} lead={rich(s.sections.aboutLead, lang)} />
+  <div class="about-grid">
+    <div class="prose">
+      {bio.map((p) => (
+        <p set:html={rich(p[lang], lang)} />
+      ))}
+    </div>
+    <dl class="panel facts">
+      {facts.map((f) => (
+        <div>
+          <dt>{f.label[lang]}</dt>
+          <dd set:html={rich(f.value[lang], lang)} />
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

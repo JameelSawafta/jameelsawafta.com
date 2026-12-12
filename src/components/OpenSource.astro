@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { openSource, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+import { formatDate, github } from '../lib/github';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const { gpui, dwm } = openSource;
+const prs = github.pullRequests;
+const merged = prs.filter((p) => p.state === 'merged').length;
+---
+
+<section id="work" class="section container" aria-labelledby="work-title">
+  <SectionHead index={2} id="work" title={s.sections.work} lead={rich(s.sections.workLead, lang)} />
+
+  <div class="oss-grid">
+    <article class="panel oss-card oss-gpui">
+      <header class="oss-head">
+        <p class="oss-org" dir="ltr">
+          <Icon name="repo" size={14} /> {gpui.org} / gpui
+        </p>
+        <span class="pill">{gpui.role[lang]}</span>
+      </header>
+      <h3>{gpui.title[lang]}</h3>
+      <p class="oss-desc" set:html={rich(gpui.description[lang], lang)} />
+
+      {prs.length > 0 ? (
+        <>
+          <p class="oss-stat" dir="ltr">
+            <span>{merged}</span> merged · <span>{prs.length - merged}</span> open
+          </p>
+          <ul class="pr-list">
+            {prs.map((pr) => (
+              <li>
+                <a href={pr.url} target="_blank" rel="noopener" class="pr">
+                  <span class={`pr-state pr-${pr.state}`}>
+                    <Icon name={pr.state === 'merged' ? 'merge' : 'pr'} size={14} />
+                    {s.prs[pr.state]}
+                  </span>
+                  <span class="pr-title" dir="ltr">
+                    {pr.title}
+                  </span>
+                  <span class="pr-meta">
+                    <bdi dir="ltr">#{pr.number}</bdi> ·{' '}
+                    {formatDate(pr.mergedAt ?? pr.createdAt, s.locale, {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p class="muted">{s.prs.none}</p>
+      )}
+
+      <a class="link-arrow" href={gpui.url} target="_blank" rel="noopener">
+        {s.prs.all}
+        <Icon name="arrow" size={16} class="flip-rtl" />
+      </a>
+    </article>
+
+    <article class="panel oss-card oss-dwm">
+      <header class="oss-head">
+        <p class="oss-org" dir="ltr">
+          <Icon name="patch" size={14} /> dwm.suckless.org
+        </p>
+      </header>
+      <h3>{dwm.title[lang]}</h3>
+      <p class="oss-role">{dwm.role[lang]}</p>
+      <p class="oss-desc" set:html={rich(dwm.description[lang], lang)} />
+      <ul class="patch-list" aria-label={s.patches}>
+        {dwm.patches.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener">
+              <code dir="ltr">{p.name}</code>
+              <Icon name="external" size={14} />
+            </a>
+            <p set:html={rich(p.description[lang], lang)} />
+          </li>
+        ))}
+      </ul>
+    </article>
+  </div>
+</section>

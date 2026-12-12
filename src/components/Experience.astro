@@ -1,0 +1,45 @@
+---
+import SectionHead from './SectionHead.astro';
+import { achievements, experience, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+---
+
+<section id="experience" class="section container" aria-labelledby="experience-title">
+  <SectionHead index={5} id="experience" title={s.sections.experience} lead={rich(s.sections.experienceLead, lang)} />
+  <div class="exp-grid">
+    <ol class="timeline">
+      {experience.map((item) => (
+        <li>
+          <p class="tl-period">{item.period[lang]}</p>
+          <h3>{item.title[lang]}</h3>
+          <p class="tl-org">
+            <span dir="auto">{item.org[lang]}</span>
+            <span class="tl-meta" set:html={rich(item.meta[lang], lang)} />
+          </p>
+          {item.points && (
+            <ul class="tl-points">
+              {item.points.map((p) => (
+                <li set:html={rich(p[lang], lang)} />
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+    <aside class="panel achievements" aria-labelledby="achievements-title">
+      <h3 id="achievements-title">{s.achievements}</h3>
+      <ul>
+        {achievements.map((a) => (
+          <li set:html={rich(a[lang], lang)} />
+        ))}
+      </ul>
+    </aside>
+  </div>
+</section>

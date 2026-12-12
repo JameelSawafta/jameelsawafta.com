@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { profile, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+---
+
+<section id="contact" class="section container" aria-labelledby="contact-title">
+  <div class="contact panel">
+    <SectionHead index={6} id="contact" title={s.sections.contact} lead={rich(s.sections.contactLead, lang)} />
+    <a class="contact-email" href={`mailto:${profile.email}`} dir="ltr">
+      {profile.email}
+    </a>
+    <div class="contact-links">
+      <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+        <Icon name="mail" size={16} />
+        {s.contact.email}
+      </a>
+      <a class="btn btn-ghost" href={profile.links.linkedin} target="_blank" rel="me noopener">
+        <Icon name="linkedin" size={16} />
+        {s.contact.linkedin}
+      </a>
+      <a class="btn btn-ghost" href={profile.links.github} target="_blank" rel="me noopener">
+        <Icon name="github" size={16} />
+        {s.contact.github}
+      </a>
+      <a class="btn btn-ghost" href={profile.cv} download>
+        <Icon name="download" size={16} />
+        {s.contact.cv}
+      </a>
+    </div>
+  </div>
+</section>

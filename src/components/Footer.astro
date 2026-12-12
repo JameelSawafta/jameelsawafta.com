@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { profile, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>
+      © {year} {profile.name[lang]}
+    </p>
+    <a class="link-arrow" href="#top">
+      {s.footer.top}
+      <Icon name="arrowUp" size={16} />
+    </a>
+  </div>
+</footer>

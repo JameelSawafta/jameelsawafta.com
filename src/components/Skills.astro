@@ -1,0 +1,28 @@
+---
+import SectionHead from './SectionHead.astro';
+import { skills, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+---
+
+<section id="skills" class="section container" aria-labelledby="skills-title">
+  <SectionHead index={4} id="skills" title={s.sections.skills} lead={rich(s.sections.skillsLead, lang)} />
+  <ul class="skills-grid">
+    {skills.map((g) => (
+      <li class="panel skill-group">
+        <h3>{g.group[lang]}</h3>
+        <ul class="chips">
+          {g.items.map((item) => (
+            <li dir="ltr">{item}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  /** Shown in the kicker as 01, 02 ...; `tag` replaces it for sections outside the nav. */
+  index?: number;
+  tag?: string;
+  id: string;
+  title: string;
+  /** Pre-escaped HTML (see lib/bidi.ts). */
+  lead?: string;
+}
+const { index, tag, id, title, lead } = Astro.props;
+---
+
+<header class="section-head">
+  <p class="section-kicker" dir="ltr">
+    <span>{tag ?? String(index).padStart(2, '0')}</span> / {id}
+  </p>
+  <h2 id={`${id}-title`}>{title}</h2>
+  {lead && <p class="section-lead" set:html={lead} />}
+</header>

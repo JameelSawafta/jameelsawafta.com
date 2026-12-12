@@ -1,0 +1,74 @@
+---
+import type { Lang } from '../content/site';
+import { ui } from '../content/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+const links = [
+  ['about', s.nav.about],
+  ['work', s.nav.work],
+  ['projects', s.nav.projects],
+  ['skills', s.nav.skills],
+  ['experience', s.nav.experience],
+  ['contact', s.nav.contact],
+] as const;
+---
+
+<header class="bar">
+  <div class="bar-inner container">
+    <a
+      class="brand"
+      href={lang === 'en' ? '/' : '/ar/'}
+      aria-label={lang === 'en' ? 'Jameel Sawafta, home' : 'جميل صوافطه، الرئيسية'}
+    >
+      <span class="brand-mark" aria-hidden="true">
+        JS
+      </span>
+      <span class="brand-name" dir="ltr">
+        jameel<span class="brand-dim">sawafta</span>
+      </span>
+    </a>
+    <nav class="tags" aria-label={lang === 'en' ? 'Sections' : 'الأقسام'}>
+      <ul>
+        {links.map(([id, label], i) => (
+          <li>
+            <a href={`#${id}`} data-tag={id}>
+              <span class="tag-n" aria-hidden="true">
+                {i + 1}
+              </span>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="lang-switch" href={other === 'en' ? '/' : '/ar/'} hreflang={other} lang={other} aria-label={s.switchAria}>
+      {s.switchLabel}
+    </a>
+  </div>
+</header>
+
+<script>
+  // Highlight the nav "tag" of the section in view, like dwm's selected tag.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.tags a[data-tag]')].map((a) => [a.dataset.tag!, a]),
+  );
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  links.forEach((_, id) => {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  });
+</script>

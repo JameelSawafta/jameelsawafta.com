@@ -1,0 +1,28 @@
+{
+  "name": "jameelsawafta.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch:github": "node scripts/fetch-github.mjs",
+    "dev": "node scripts/fetch-github.mjs --if-missing && astro dev",
+    "build": "node scripts/fetch-github.mjs && astro build",
+    "preview": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "format": "prettier --write .",
+    "images": "node scripts/make-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "astro": "^7.3.8"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

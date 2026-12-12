@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+.env*
+# Generated at build time by scripts/fetch-github.mjs
+src/data/github.json
+.claude/

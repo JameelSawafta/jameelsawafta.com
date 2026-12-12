@@ -1,0 +1,79 @@
+---
+import SectionHead from './SectionHead.astro';
+import type { Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { formatDate, github } from '../lib/github';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const data = github.contributions;
+
+// Calendar geometry (SVG user units). The SVG scales to its container width.
+const cell = 10;
+const step = 13;
+const top = 16;
+const weeks = data?.weeks ?? [];
+const width = weeks.length * step;
+const height = top + 7 * step;
+
+// A month label sits above the first week that starts in that month. Levantine Arabic month
+// names (e.g. تشرين الثاني) are long, so in Arabic only every third month is labelled.
+const every = lang === 'ar' ? 3 : 1;
+let seen = 0;
+const months = weeks.flatMap((week, i) => {
+  const first = week[0];
+  if (!first) return [];
+  const prev = weeks[i - 1]?.[0];
+  const changed = !prev || prev.date.slice(5, 7) !== first.date.slice(5, 7);
+  if (changed) seen++;
+  return changed && (seen - 1) % every === 0 && i < weeks.length - 2
+    ? [{ x: i * step, label: formatDate(first.date, s.locale, { month: 'short' }) }]
+    : [];
+});
+---
+
+{data && (
+  <section id="activity" class="section container" aria-labelledby="activity-title">
+    <SectionHead tag="gh" id="activity" title={s.sections.activity} lead={s.contributions(data.total)} />
+    <div class="panel contrib">
+      <div class="contrib-scroll" dir="ltr">
+        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={s.contributions(data.total)} class="contrib-svg">
+          {months.map((m) => (
+            <text x={m.x} y="10" class="contrib-month">
+              {m.label}
+            </text>
+          ))}
+          {weeks.map((week, wi) =>
+            week.map((day) => (
+              <rect
+                x={wi * step}
+                y={top + new Date(`${day.date}T00:00:00Z`).getUTCDay() * step}
+                width={cell}
+                height={cell}
+                rx="2"
+                class={`lv${day.level}`}
+              />
+            )),
+          )}
+        </svg>
+      </div>
+      <div class="contrib-legend" aria-hidden="true">
+        <span>{s.contributionsLess}</span>
+        <span class="lv0" />
+        <span class="lv1" />
+        <span class="lv2" />
+        <span class="lv3" />
+        <span class="lv4" />
+        <span>{s.contributionsMore}</span>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // On narrow screens the calendar scrolls sideways: start at the most recent weeks.
+  for (const el of document.querySelectorAll<HTMLElement>('.contrib-scroll')) el.scrollLeft = el.scrollWidth;
+</script>

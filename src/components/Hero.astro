@@ -1,0 +1,81 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/jameel.jpg';
+import Icon from './Icon.astro';
+import { profile, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="hero-kicker reveal" dir="ltr" style="--d: 0ms">
+      <span class="prompt">~ $</span>
+      {s.hero.kicker}
+      <span class="cursor" aria-hidden="true"></span>
+    </p>
+    <h1 id="hero-title" class="reveal" style="--d: 80ms">
+      {profile.name[lang]}
+    </h1>
+    <p class="hero-role reveal" style="--d: 160ms" set:html={rich(profile.role[lang], lang)} />
+    <p class="hero-tagline reveal" style="--d: 240ms" set:html={rich(profile.tagline[lang], lang)} />
+
+    <div class="hero-actions reveal" style="--d: 320ms">
+      <a class="btn btn-primary" href="#work">
+        {s.hero.viewWork}
+        <Icon name="arrowDown" size={16} />
+      </a>
+      <a class="btn btn-ghost" href={profile.cv} download>
+        <Icon name="download" size={16} />
+        {s.hero.cv}
+      </a>
+      <div class="hero-socials">
+        <a class="icon-btn" href={profile.links.github} rel="me noopener" target="_blank">
+          <Icon name="github" label="GitHub" />
+        </a>
+        <a class="icon-btn" href={profile.links.linkedin} rel="me noopener" target="_blank">
+          <Icon name="linkedin" label="LinkedIn" />
+        </a>
+        <a class="icon-btn" href={`mailto:${profile.email}`}>
+          <Icon name="mail" label={profile.email} />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-now reveal" style="--d: 400ms">
+      <span class="now-label">
+        <span class="pulse" aria-hidden="true"></span>
+        {s.hero.now}
+      </span>
+      <ul>
+        {profile.now.map((item) => (
+          <li set:html={rich(item[lang], lang)} />
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <figure class="hero-photo reveal" style="--d: 120ms">
+    <div class="photo-frame">
+      <Picture
+        src={photo}
+        formats={['avif', 'webp']}
+        widths={[160, 240, 400]}
+        sizes="(min-width: 880px) 360px, 120px"
+        alt={s.hero.photoAlt}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <figcaption>
+      <Icon name="pin" size={14} />
+      {profile.location[lang]}
+    </figcaption>
+  </figure>
+</section>

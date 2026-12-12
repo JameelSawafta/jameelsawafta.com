@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { featured, profile, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+import { findRepo, formatDate, languageColor, moreRepos } from '../lib/github';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const cards = featured.map((f) => ({ ...f, live: findRepo(f.repo) }));
+const others = moreRepos();
+---
+
+<section id="projects" class="section container" aria-labelledby="projects-title">
+  <SectionHead index={3} id="projects" title={s.sections.projects} lead={rich(s.sections.projectsLead, lang)} />
+
+  <ul class="project-grid">
+    {cards.map((p) => {
+      const url = p.live?.url ?? `https://github.com/${p.repo}`;
+      return (
+        <li class="panel project">
+          <p class="project-repo" dir="ltr">
+            <Icon name="repo" size={14} />
+            {p.repo}
+          </p>
+          <h3>
+            <a href={url} target="_blank" rel="noopener" class="stretched">
+              {p.title}
+            </a>
+          </h3>
+          {p.role && <p class="project-role">{p.role[lang]}</p>}
+          <p class="project-desc" set:html={rich(p.description[lang], lang)} />
+          <ul class="chips">
+            {p.tags.map((t) => (
+              <li dir="ltr">{t}</li>
+            ))}
+          </ul>
+          <div class="project-foot">
+            {p.live?.language && (
+              <span class="lang-dot" dir="ltr">
+                <span style={`background:${languageColor(p.live.language)}`} />
+                {p.live.language}
+              </span>
+            )}
+            {p.live && (
+              <span class="stars" title={s.repo.stars}>
+                <Icon name="star" size={14} />
+                {p.live.stars}
+                <span class="sr-only">{s.repo.stars}</span>
+              </span>
+            )}
+            {p.live && (
+              <span class="updated">
+                {s.repo.updated} {formatDate(p.live.pushedAt, s.locale)}
+              </span>
+            )}
+            {p.links?.map((l) => (
+              <a class="project-link" href={l.href} target="_blank" rel="noopener">
+                {l.label[lang]}
+                <Icon name="external" size={13} />
+              </a>
+            ))}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="more-grid">
+    <div class="panel more">
+      <div class="more-head">
+        <h3>{s.repo.more}</h3>
+        <a class="link-arrow" href={`${profile.links.github}?tab=repositories`} target="_blank" rel="noopener">
+          {s.repo.allRepos}
+          <Icon name="arrow" size={16} class="flip-rtl" />
+        </a>
+      </div>
+      <ul class="repo-list">
+        {others.map((r) => (
+          <li>
+            <a href={r.url} target="_blank" rel="noopener" dir="ltr">
+              {r.name}
+            </a>
+            <span class="lang-dot" dir="ltr">
+              <span style={`background:${languageColor(r.language)}`} />
+              {r.language ?? '—'}
+            </span>
+            <span class="updated">{formatDate(r.pushedAt, s.locale)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
