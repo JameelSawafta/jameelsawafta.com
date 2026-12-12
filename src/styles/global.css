@@ -13,9 +13,21 @@
   --accent: #4ade80;
   --accent-strong: #86efac;
   --accent-ink: #052e16;
-  --accent-soft: rgb(74 222 128 / 0.12);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --green: #4ade80;
   --violet: #b89cff;
+  --cell-empty: #1a1f26;
+  --term-bg: #07090b;
+  --logo: #4fb3e8;
+  --link-term: #60a5fa;
+  --ansi-0: #1f252d;
+  --ansi-1: #f87171;
+  --ansi-2: #4ade80;
+  --ansi-3: #facc15;
+  --ansi-4: #60a5fa;
+  --ansi-5: #c084fc;
+  --ansi-6: #22d3ee;
+  --ansi-7: #e5e7eb;
 
   --radius: 14px;
   --radius-sm: 8px;
@@ -28,6 +40,119 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
+}
+
+/* Themes for the terminal's `theme` command (names listed in src/lib/themes.ts). */
+:root[data-theme='gruvbox'] {
+  --bg: #282828;
+  --bg-elev: #32302f;
+  --bg-elev-2: #3c3836;
+  --line: #3c3836;
+  --line-strong: #504945;
+  --text: #ebdbb2;
+  --text-2: #d5c4a1;
+  --muted: #a89984;
+  --accent: #8ec07c;
+  --accent-strong: #b8bb26;
+  --accent-ink: #1d2021;
+  --green: #b8bb26;
+  --violet: #d3869b;
+  --cell-empty: #3c3836;
+  --term-bg: #1d2021;
+  --logo: #83a598;
+  --link-term: #83a598;
+  --ansi-0: #504945;
+  --ansi-1: #fb4934;
+  --ansi-2: #b8bb26;
+  --ansi-3: #fabd2f;
+  --ansi-4: #83a598;
+  --ansi-5: #d3869b;
+  --ansi-6: #8ec07c;
+  --ansi-7: #ebdbb2;
+}
+
+:root[data-theme='nord'] {
+  --bg: #2e3440;
+  --bg-elev: #353c4a;
+  --bg-elev-2: #3b4252;
+  --line: #3b4252;
+  --line-strong: #4c566a;
+  --text: #eceff4;
+  --text-2: #d8dee9;
+  --muted: #a3adc2;
+  --accent: #88c0d0;
+  --accent-strong: #8fbcbb;
+  --accent-ink: #2e3440;
+  --green: #a3be8c;
+  --violet: #c9a8c6;
+  --cell-empty: #434c5e;
+  --term-bg: #272c36;
+  --logo: #81a1c1;
+  --link-term: #81a1c1;
+  --ansi-0: #4c566a;
+  --ansi-1: #bf616a;
+  --ansi-2: #a3be8c;
+  --ansi-3: #ebcb8b;
+  --ansi-4: #81a1c1;
+  --ansi-5: #b48ead;
+  --ansi-6: #88c0d0;
+  --ansi-7: #e5e9f0;
+}
+
+:root[data-theme='catppuccin'] {
+  --bg: #1e1e2e;
+  --bg-elev: #252537;
+  --bg-elev-2: #2c2c40;
+  --line: #313244;
+  --line-strong: #45475a;
+  --text: #cdd6f4;
+  --text-2: #bac2de;
+  --muted: #9399b2;
+  --accent: #cba6f7;
+  --accent-strong: #f5c2e7;
+  --accent-ink: #1e1e2e;
+  --green: #a6e3a1;
+  --violet: #f5c2e7;
+  --cell-empty: #313244;
+  --term-bg: #181825;
+  --logo: #89b4fa;
+  --link-term: #89b4fa;
+  --ansi-0: #45475a;
+  --ansi-1: #f38ba8;
+  --ansi-2: #a6e3a1;
+  --ansi-3: #f9e2af;
+  --ansi-4: #89b4fa;
+  --ansi-5: #cba6f7;
+  --ansi-6: #94e2d5;
+  --ansi-7: #bac2de;
+}
+
+:root[data-theme='tokyo-night'] {
+  --bg: #1a1b26;
+  --bg-elev: #1f2335;
+  --bg-elev-2: #24283b;
+  --line: #292e42;
+  --line-strong: #3b4261;
+  --text: #c0caf5;
+  --text-2: #a9b1d6;
+  --muted: #828bb8;
+  --accent: #7aa2f7;
+  --accent-strong: #7dcfff;
+  --accent-ink: #1a1b26;
+  --green: #9ece6a;
+  --violet: #bb9af7;
+  --cell-empty: #292e42;
+  --term-bg: #16161e;
+  --logo: #7aa2f7;
+  --link-term: #7dcfff;
+  --ansi-0: #414868;
+  --ansi-1: #f7768e;
+  --ansi-2: #9ece6a;
+  --ansi-3: #e0af68;
+  --ansi-4: #7aa2f7;
+  --ansi-5: #bb9af7;
+  --ansi-6: #7dcfff;
+  --ansi-7: #c0caf5;
 }
 
 /* Arabic leads with its own face; Latin words fall back to Plex Sans. */
@@ -78,7 +203,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(600px 380px at 78% 18%, rgb(74 222 128 / 0.1), transparent 70%),
+    radial-gradient(600px 380px at 78% 18%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
     linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
   background-size:
@@ -90,7 +215,7 @@ body::before {
 
 :root[dir='rtl'] body::before {
   background-image:
-    radial-gradient(600px 380px at 22% 18%, rgb(74 222 128 / 0.1), transparent 70%),
+    radial-gradient(600px 380px at 22% 18%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
     linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
 }
@@ -146,6 +271,11 @@ code {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Sections get focus from the terminal's cd; no ring for that programmatic focus. */
+section[tabindex='-1']:focus {
+  outline: none;
 }
 
 .sr-only {
@@ -261,7 +391,7 @@ code {
   align-items: center;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid rgb(74 222 128 / 0.35);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.78rem;
@@ -327,7 +457,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(11 13 16 / 0.78);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: saturate(140%) blur(14px);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -584,7 +714,7 @@ code {
   height: 8px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .hero-now ul {
@@ -754,46 +884,135 @@ code {
   color: var(--text);
 }
 
-.facts {
+/* neofetch card: terminal output, always LTR. */
+.neofetch {
   margin: 0;
-  padding: 0.5rem 1.25rem;
+  padding: 1.2rem 1.35rem 1.35rem;
   align-self: start;
-}
-
-.facts div {
-  display: grid;
-  gap: 0.15rem;
-  padding-block: 0.85rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.facts div:last-child {
-  border-bottom: 0;
-}
-
-.facts dt {
+  container-type: inline-size;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.nf-prompt {
+  margin-block-end: 0.9rem;
+  color: var(--text-2);
+}
+
+.nf-ps1 {
+  color: var(--accent);
+  margin-inline-end: 0.4rem;
+}
+
+.nf-body {
+  display: flex;
+  gap: 1.4rem;
+  align-items: flex-start;
+}
+
+.nf-logo {
+  margin: 0;
+  flex: none;
+  font: inherit;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--logo);
+}
+
+.nf-info {
+  min-width: 0;
+}
+
+.nf-title {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.nf-title span {
+  color: var(--accent);
+}
+
+.nf-rule {
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.neofetch dl {
+  margin: 0.2rem 0 0;
+}
+
+.neofetch dl div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6ch;
+}
+
+.neofetch dt {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.neofetch dt::after {
+  content: ':';
   color: var(--muted);
 }
 
-:root[dir='rtl'] .facts dt {
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  letter-spacing: 0;
+.neofetch dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
 }
 
-.facts dd {
-  margin: 0;
-  font-weight: 500;
+.nf-colors {
+  display: flex;
+  margin-block-start: 0.85rem;
+}
+
+.nf-colors span {
+  width: 2.2ch;
+  height: 1.1em;
+}
+
+.nf-colors .c0 {
+  background: var(--ansi-0);
+}
+.nf-colors .c1 {
+  background: var(--ansi-1);
+}
+.nf-colors .c2 {
+  background: var(--ansi-2);
+}
+.nf-colors .c3 {
+  background: var(--ansi-3);
+}
+.nf-colors .c4 {
+  background: var(--ansi-4);
+}
+.nf-colors .c5 {
+  background: var(--ansi-5);
+}
+.nf-colors .c6 {
+  background: var(--ansi-6);
+}
+.nf-colors .c7 {
+  background: var(--ansi-7);
+}
+
+/* Narrow card (phones): logo above the info, like a narrow terminal. */
+@container (max-width: 340px) {
+  .nf-body {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
 }
 
 @media (min-width: 880px) {
   .about-grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 3rem;
   }
 }
 
@@ -890,12 +1109,12 @@ code {
 
 .pr-merged {
   color: var(--violet);
-  background: rgb(184 156 255 / 0.12);
+  background: color-mix(in srgb, var(--violet) 12%, transparent);
 }
 
 .pr-open {
   color: var(--green);
-  background: rgb(74 222 128 / 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .pr-title {
@@ -982,9 +1201,9 @@ code {
 }
 
 .project:hover {
-  border-color: rgb(74 222 128 / 0.45);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   translate: 0 -3px;
-  box-shadow: 0 18px 40px -24px rgb(74 222 128 / 0.35);
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .project-repo {
@@ -1183,23 +1402,23 @@ code {
 }
 
 .lv0 {
-  fill: #1a1f26;
-  background: #1a1f26;
+  fill: var(--cell-empty);
+  background: var(--cell-empty);
 }
 
 .lv1 {
-  fill: rgb(74 222 128 / 0.28);
-  background: rgb(74 222 128 / 0.28);
+  fill: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .lv2 {
-  fill: rgb(74 222 128 / 0.5);
-  background: rgb(74 222 128 / 0.5);
+  fill: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 .lv3 {
-  fill: rgb(74 222 128 / 0.75);
-  background: rgb(74 222 128 / 0.75);
+  fill: color-mix(in srgb, var(--accent) 75%, transparent);
+  background: color-mix(in srgb, var(--accent) 75%, transparent);
 }
 
 .lv4 {
@@ -1408,7 +1627,7 @@ code {
   inset: auto -20% -60% auto;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, rgb(74 222 128 / 0.13), transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent), transparent 65%);
   pointer-events: none;
 }
 
@@ -1464,6 +1683,205 @@ code {
   justify-content: space-between;
 }
 
+/* Footer button that opens the terminal. */
+.term-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.term-open > span {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.term-open:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.term-open .kbd-only {
+  display: none;
+}
+
+/* Terminal dialog --------------------------------------------------------- */
+.term {
+  width: min(760px, 100% - 1.5rem);
+  max-height: min(70vh, 560px);
+  margin: auto auto max(1rem, 6vh);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--term-bg);
+  color: var(--text);
+  box-shadow: 0 30px 90px -20px rgb(0 0 0 / 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: left;
+  overflow: hidden;
+}
+
+.term[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.term::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.term-close {
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.term-close:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.term-out {
+  flex: 1;
+  min-height: 8rem;
+  overflow-y: auto;
+  padding: 0.8rem 1rem 0.2rem;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.term-out p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-out a {
+  color: var(--link-term);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.term-out .t-echo {
+  margin-top: 0.4rem;
+  color: var(--text-2);
+}
+
+.term-out .t-key {
+  color: var(--accent);
+}
+
+.term-out .t-dim {
+  color: var(--muted);
+}
+
+.term-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
+  padding: 0.5rem 1rem 0.85rem;
+}
+
+.term-ps1 {
+  flex: none;
+  color: var(--accent);
+}
+
+.term-line input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: max(16px, 1em); /* 16px stops iOS from zooming on focus */
+  caret-color: var(--accent);
+}
+
+.term-line input:focus {
+  outline: none;
+}
+
+.term-line:focus-within {
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+@media (max-width: 560px) {
+  .term {
+    margin: auto auto 0.75rem;
+    max-height: 62vh;
+  }
+
+  .term-ps1 {
+    font-size: 0.78rem;
+  }
+}
+
+/* Keyboard hint: only where a physical keyboard and mouse are likely. */
+.kbd-hint {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.kbd-hint kbd,
+.term-open kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg-elev);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kbd-hint {
+    display: flex;
+  }
+
+  .term-open .kbd-only {
+    display: inline-block;
+  }
+}
+
 /* ==========================================================================
    Motion (only when the visitor has not asked for reduced motion)
    ========================================================================== */
@@ -1486,10 +1904,10 @@ code {
 
 @keyframes ping {
   0% {
-    box-shadow: 0 0 0 0 rgb(74 222 128 / 0.55);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 9px rgb(74 222 128 / 0);
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent);
   }
 }
 

@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://jameelsawafta.com/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://jameelsawafta.com/ar/"/>
   </url>
+  <url>
+    <loc>https://jameelsawafta.com/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jameelsawafta.com/cv/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jameelsawafta.com/ar/cv/"/>
+  </url>
+  <url>
+    <loc>https://jameelsawafta.com/ar/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jameelsawafta.com/cv/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jameelsawafta.com/ar/cv/"/>
+  </url>
 </urlset>

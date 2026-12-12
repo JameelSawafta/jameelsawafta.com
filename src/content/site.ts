@@ -29,7 +29,6 @@ export const profile = {
     github: 'https://github.com/JameelSawafta',
     linkedin: 'https://www.linkedin.com/in/jameelsawafta',
   },
-  cv: '/Jameel_Sawafta_CV.pdf',
   /** Short "now" line shown in the hero. */
   now: [
     {
@@ -41,6 +40,12 @@ export const profile = {
       ar: 'أساهم في GPUI، إطار الواجهات الذي بُني عليه محرر Zed',
     },
   ] as T[],
+};
+
+/** Short professional summary used at the top of the CV page (/cv and /ar/cv). */
+export const cvSummary: T = {
+  en: 'Software engineer at Foothill Technology Solutions (Restaurant365 client), building production backend services with C#, .NET, Java, Spring Boot and PostgreSQL, and Model Context Protocol (MCP) integrations for AI tools. Open-source contributor to GPUI, the UI framework behind the Zed editor, and author of three published dwm patches. Arch Linux user focused on Rust and systems programming.',
+  ar: `مهندس برمجيات في Foothill Technology Solutions لصالح Restaurant365، أطوّر خدمات خلفية تعمل في بيئة الإنتاج باستخدام C# و${LRM}.NET وJava وSpring Boot وPostgreSQL، وتكاملات Model Context Protocol (MCP) لأدوات الذكاء الاصطناعي. مساهم في GPUI، إطار الواجهات الذي بُني عليه محرر Zed، ومؤلف ثلاث إضافات منشورة لـdwm. أستخدم Arch Linux وأركّز على Rust وبرمجة الأنظمة.`,
 };
 
 export const bio: T[] = [
@@ -58,19 +63,25 @@ export const bio: T[] = [
   },
 ];
 
-export const facts: { label: T; value: T }[] = [
-  { label: { en: 'Based in', ar: 'المكان' }, value: { en: 'Tubas, Palestine', ar: 'طوباس، فلسطين' } },
-  {
-    label: { en: 'Working on', ar: 'أعمل على' },
-    value: { en: 'Backend services, MCP integrations', ar: 'خدمات خلفية وتكاملات MCP' },
-  },
-  { label: { en: 'Exploring', ar: 'أستكشف' }, value: { en: 'Rust, systems programming', ar: 'Rust وبرمجة الأنظمة' } },
-  { label: { en: 'Daily driver', ar: 'بيئتي اليومية' }, value: { en: 'Arch Linux + dwm', ar: 'Arch Linux + dwm' } },
-  {
-    label: { en: 'Studied', ar: 'الدراسة' },
-    value: { en: 'B.Sc. Computer Systems Engineering', ar: 'بكالوريوس هندسة أنظمة الحاسوب' },
-  },
-];
+/**
+ * The neofetch-style card in the About section. Like real terminal output it is shown
+ * in English, left to right, on both language versions. Keep values short (about 28
+ * characters) so they fit beside the logo, and only list things that are true.
+ */
+export const neofetch = {
+  user: 'jameel',
+  host: 'arch',
+  rows: [
+    ['OS', 'Arch Linux'],
+    ['WM', 'dwm + 3 published patches'],
+    ['Work', 'Software Engineer @ Foothill'],
+    ['Stack', 'C#/.NET, Java, PostgreSQL'],
+    ['Learning', 'Rust, systems programming'],
+    ['Contrib', 'GPUI (Zed), dwm'],
+    ['Home', 'Tubas, Palestine'],
+    ['Uni', 'B.Sc. Comp. Systems Eng.'],
+  ] as [string, string][],
+};
 
 /**
  * Open-source work in other people's projects.
@@ -235,6 +246,8 @@ export const skills: { group: T; items: string[] }[] = [
 ];
 
 export interface TimelineItem {
+  /** "work" items go under Experience on the CV page, "education" under Education. */
+  kind: 'work' | 'education';
   title: T;
   org: T;
   meta: T;
@@ -244,6 +257,7 @@ export interface TimelineItem {
 
 export const experience: TimelineItem[] = [
   {
+    kind: 'work',
     title: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     org: { en: 'Foothill Technology Solutions', ar: 'Foothill Technology Solutions' },
     meta: { en: 'Restaurant365 client · Remote', ar: 'لصالح Restaurant365 · عن بُعد' },
@@ -268,6 +282,7 @@ export const experience: TimelineItem[] = [
     ],
   },
   {
+    kind: 'education',
     title: { en: 'B.Sc. Computer Systems Engineering', ar: 'بكالوريوس هندسة أنظمة الحاسوب' },
     org: { en: 'Arab American University', ar: 'الجامعة العربية الأمريكية' },
     meta: { en: 'Palestine', ar: 'فلسطين' },

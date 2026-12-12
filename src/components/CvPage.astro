@@ -1,0 +1,408 @@
+---
+/**
+ * Printable CV built from the same content as the home page (src/content/site.ts).
+ * On screen it is a paper sheet on the dark site; printed (or saved as PDF) only the sheet remains.
+ */
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+import { achievements, cvSummary, experience, featured, openSource, profile, skills, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { rich } from '../lib/bidi';
+import { formatDate, github } from '../lib/github';
+import { cvPath, pagePath } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui[lang];
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+const work = experience.filter((e) => e.kind === 'work');
+const education = experience.filter((e) => e.kind === 'education');
+const prs = github.pullRequests;
+const site = new URL(Astro.site!).host;
+---
+
+<Layout lang={lang} page="cv/" title={s.cv.title} description={s.cv.description}>
+  <div class="cv-toolbar">
+    <a class="link-arrow cv-back" href={pagePath(lang)}>
+      <Icon name="arrow" size={16} class="cv-back-icon" />
+      {s.cv.back}
+    </a>
+    <div class="cv-actions">
+      <a class="lang-switch" href={cvPath(other)} hreflang={other} lang={other}>
+        {s.switchLabel}
+      </a>
+      <button class="btn btn-primary cv-print" type="button">
+        <Icon name="printer" size={16} />
+        {s.cv.print}
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="cv-sheet">
+    <header class="cv-head">
+      <h1>{profile.name[lang]}</h1>
+      <p class="cv-role" set:html={rich(profile.role[lang], lang)} />
+      <ul class="cv-contact">
+        <li>{profile.location[lang]}</li>
+        <li>
+          <a href={`mailto:${profile.email}`} dir="ltr">
+            {profile.email}
+          </a>
+        </li>
+        <li>
+          <a href={`https://${site}`} dir="ltr">
+            {site}
+          </a>
+        </li>
+        <li>
+          <a href={profile.links.github} dir="ltr">
+            github.com/{profile.github}
+          </a>
+        </li>
+        <li>
+          <a href={profile.links.linkedin} dir="ltr">
+            linkedin.com/in/jameelsawafta
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>{s.cv.summary}</h2>
+      <p set:html={rich(cvSummary[lang], lang)} />
+    </section>
+
+    <section>
+      <h2>{s.cv.experience}</h2>
+      {work.map((item) => (
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>
+              {item.title[lang]} · <span dir="auto">{item.org[lang]}</span>
+            </h3>
+            <p class="cv-date">{item.period[lang]}</p>
+          </div>
+          <p class="cv-meta" set:html={rich(item.meta[lang], lang)} />
+          {item.points && (
+            <ul class="cv-points">
+              {item.points.map((p) => (
+                <li set:html={rich(p[lang], lang)} />
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>{s.cv.openSource}</h2>
+      <article class="cv-item">
+        <div class="cv-item-head">
+          <h3>
+            GPUI · <span dir="ltr">{openSource.gpui.org}</span>
+          </h3>
+          <p class="cv-date">{openSource.gpui.role[lang]}</p>
+        </div>
+        <p set:html={rich(openSource.gpui.description[lang], lang)} />
+        {prs.length > 0 && (
+          <ul class="cv-points" dir="ltr">
+            {prs.map((pr) => (
+              <li>
+                <a href={pr.url}>{pr.title}</a>{' '}
+                <span class="cv-muted">
+                  (#{pr.number}, {pr.state},{' '}
+                  {formatDate(pr.mergedAt ?? pr.createdAt, 'en', { month: 'short', year: 'numeric' })})
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </article>
+      <article class="cv-item">
+        <div class="cv-item-head">
+          <h3>{openSource.dwm.title[lang]}</h3>
+          <p class="cv-date">{openSource.dwm.role[lang]}</p>
+        </div>
+        <ul class="cv-points">
+          {openSource.dwm.patches.map((p) => (
+            <li>
+              <a href={p.url} dir="ltr">
+                {p.name}
+              </a>
+              : <span set:html={rich(p.description[lang], lang)} />
+            </li>
+          ))}
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>{s.cv.projects}</h2>
+      {featured.map((p) => (
+        <article class="cv-item cv-project">
+          <h3>
+            <a href={`https://github.com/${p.repo}`} dir="ltr">
+              {p.title}
+            </a>
+            <span class="cv-tags" dir="ltr">
+              {p.tags.join(' · ')}
+            </span>
+          </h3>
+          <p set:html={rich(p.description[lang], lang)} />
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>{s.cv.skills}</h2>
+      <dl class="cv-skills">
+        {skills.map((g) => (
+          <div>
+            <dt>{g.group[lang]}</dt>
+            <dd dir="ltr">{g.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>{s.cv.education}</h2>
+      {education.map((item) => (
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>
+              {item.title[lang]} · {item.org[lang]}
+            </h3>
+            <p class="cv-date">{item.period[lang]}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>{s.cv.achievements}</h2>
+      <ul class="cv-points">
+        {achievements.map((a) => (
+          <li set:html={rich(a[lang], lang)} />
+        ))}
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  document.querySelector('.cv-print')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cv-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(210mm, 100% - 2rem);
+    margin: 1.5rem auto 1rem;
+  }
+
+  .cv-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  :global(.cv-back-icon) {
+    transform: scaleX(-1);
+  }
+
+  :global(:root[dir='rtl'] .cv-back-icon) {
+    transform: none;
+  }
+
+  .cv-sheet {
+    width: min(210mm, 100% - 2rem);
+    margin: 0 auto 3rem;
+    padding: clamp(1.25rem, 5vw, 16mm);
+    background: #fff;
+    color: #1f2328;
+    border-radius: 6px;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  :global(:root[dir='rtl']) .cv-sheet {
+    line-height: 1.75;
+  }
+
+  .cv-sheet a {
+    color: #116b35;
+    text-decoration: none;
+  }
+
+  .cv-head {
+    padding-bottom: 0.9rem;
+    border-bottom: 2px solid #16a34a;
+    margin-bottom: 0.4rem;
+  }
+
+  .cv-head h1 {
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #0d1117;
+  }
+
+  .cv-role {
+    margin-top: 0.2rem;
+    color: #15803d;
+    font-weight: 600;
+  }
+
+  .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0;
+    margin-top: 0.5rem;
+    color: #57606a;
+    font-size: 0.82rem;
+  }
+
+  .cv-contact li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.55rem;
+    color: #8c959f;
+  }
+
+  .cv-sheet section {
+    margin-top: 1rem;
+  }
+
+  .cv-sheet h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #15803d;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #d0d7de;
+    margin-bottom: 0.55rem;
+  }
+
+  :global(:root[dir='rtl']) .cv-sheet h2 {
+    font-size: 0.95rem;
+    letter-spacing: 0;
+  }
+
+  .cv-item + .cv-item {
+    margin-top: 0.7rem;
+  }
+
+  .cv-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1rem;
+  }
+
+  .cv-item h3 {
+    font-size: 0.95rem;
+    color: #0d1117;
+    line-height: 1.4;
+  }
+
+  .cv-date,
+  .cv-meta,
+  .cv-muted,
+  .cv-tags {
+    color: #57606a;
+    font-size: 0.82rem;
+  }
+
+  .cv-tags {
+    font-weight: 400;
+    margin-inline-start: 0.6rem;
+  }
+
+  .cv-points {
+    margin-top: 0.3rem;
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+  }
+
+  .cv-points li + li {
+    margin-top: 0.15rem;
+  }
+
+  .cv-project p {
+    margin-top: 0.1rem;
+  }
+
+  .cv-skills div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .cv-skills div + div {
+    margin-top: 0.2rem;
+  }
+
+  .cv-skills dt {
+    font-weight: 600;
+    color: #0d1117;
+  }
+
+  .cv-skills dd {
+    margin: 0;
+    text-align: start;
+  }
+
+  :global(:root[dir='rtl']) .cv-skills dd {
+    text-align: end;
+  }
+
+  @media (max-width: 560px) {
+    .cv-skills div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 13mm 14mm;
+    }
+
+    :global(body) {
+      background: #fff;
+    }
+
+    :global(body::before),
+    :global(.skip),
+    .cv-toolbar {
+      display: none;
+    }
+
+    .cv-sheet {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+      font-size: 9.5pt;
+    }
+
+    .cv-item,
+    .cv-skills div {
+      break-inside: avoid;
+    }
+
+    .cv-sheet h2 {
+      break-after: avoid;
+    }
+  }
+</style>

@@ -16,6 +16,24 @@ const year = new Date().getUTCFullYear();
     <p>
       © {year} {profile.name[lang]}
     </p>
+    <p class="kbd-hint">
+      <span>
+        <kbd>1</kbd>–<kbd>6</kbd> {s.keys.sections}
+      </span>
+      <span>
+        <kbd>j</kbd> <kbd>k</kbd> {s.keys.move}
+      </span>
+      <span>
+        <kbd>g</kbd> <kbd>G</kbd> {s.keys.top}
+      </span>
+    </p>
+    <button class="term-open" type="button" data-open-term>
+      <span aria-hidden="true" dir="ltr">
+        &gt;_
+      </span>
+      {s.keys.terminal}
+      <kbd class="kbd-only">:</kbd>
+    </button>
     <a class="link-arrow" href="#top">
       {s.footer.top}
       <Icon name="arrowUp" size={16} />

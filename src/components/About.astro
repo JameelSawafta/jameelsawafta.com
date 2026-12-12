@@ -1,6 +1,7 @@
 ---
+import Neofetch from './Neofetch.astro';
 import SectionHead from './SectionHead.astro';
-import { bio, facts, type Lang } from '../content/site';
+import { bio, type Lang } from '../content/site';
 import { ui } from '../content/ui';
 import { rich } from '../lib/bidi';
 
@@ -19,13 +20,6 @@ const s = ui[lang];
         <p set:html={rich(p[lang], lang)} />
       ))}
     </div>
-    <dl class="panel facts">
-      {facts.map((f) => (
-        <div>
-          <dt>{f.label[lang]}</dt>
-          <dd set:html={rich(f.value[lang], lang)} />
-        </div>
-      ))}
-    </dl>
+    <Neofetch />
   </div>
 </section>

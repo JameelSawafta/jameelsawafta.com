@@ -1,0 +1,337 @@
+---
+/**
+ * A small fake shell, opened with ":" (or the footer button). Everything it prints comes
+ * from src/content/site.ts at build time; there are no network calls. Like the neofetch
+ * card it speaks English and runs left to right on both language versions.
+ */
+import { featured, neofetch, openSource, profile, skills, type Lang } from '../content/site';
+import { ui } from '../content/ui';
+import { cvPath, pagePath } from '../lib/paths';
+import { THEME_KEY, themes } from '../lib/themes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+
+const data = {
+  user: neofetch.user,
+  host: neofetch.host,
+  name: profile.name.en,
+  role: profile.role.en,
+  tagline: profile.tagline.en,
+  email: profile.email,
+  github: profile.links.github,
+  linkedin: profile.links.linkedin,
+  cv: cvPath(lang),
+  otherLang: { code: other, href: pagePath(other) },
+  sections: Object.keys(ui.en.nav).concat('activity'),
+  themes: Object.fromEntries(Object.entries(themes).map(([name, t]) => [name, t.bg])),
+  themeKey: THEME_KEY,
+  neofetch: neofetch.rows,
+  projects: featured.map((p) => ({
+    name: p.repo.split('/')[1],
+    url: `https://github.com/${p.repo}`,
+    title: p.title,
+    tags: p.tags,
+    description: p.description.en,
+  })),
+  skills: skills.map((g) => ({ group: g.group.en, items: g.items })),
+  gpui: { description: openSource.gpui.description.en, url: openSource.gpui.url },
+  dwm: openSource.dwm.patches.map((p) => ({ name: p.name, url: p.url, description: p.description.en })),
+};
+---
+
+<dialog class="term" id="term" aria-label="Terminal" lang="en" dir="ltr">
+  <div class="term-bar">
+    <span class="term-title">
+      {data.user}@{data.host}: ~
+    </span>
+    <button class="term-close" type="button" aria-label="Close terminal">
+      ×
+    </button>
+  </div>
+  <div class="term-out" role="log" aria-live="polite"></div>
+  <form class="term-line" method="dialog">
+    <label for="term-input" class="term-ps1">
+      {data.user}@{data.host} ~ $
+    </label>
+    <input
+      id="term-input"
+      name="cmd"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="go"
+      aria-describedby="term-help"
+    />
+  </form>
+  <p id="term-help" class="sr-only">
+    Type help and press Enter. Escape closes the terminal.
+  </p>
+</dialog>
+
+<script type="application/json" id="term-data" set:html={JSON.stringify(data)} />
+<script>
+  type Data = {
+    user: string;
+    host: string;
+    name: string;
+    role: string;
+    tagline: string;
+    email: string;
+    github: string;
+    linkedin: string;
+    cv: string;
+    otherLang: { code: string; href: string };
+    sections: string[];
+    themes: Record<string, string>;
+    themeKey: string;
+    neofetch: [string, string][];
+    projects: { name: string; url: string; title: string; tags: string[]; description: string }[];
+    skills: { group: string; items: string[] }[];
+    gpui: { description: string; url: string };
+    dwm: { name: string; url: string; description: string }[];
+  };
+
+  const dialog = document.getElementById('term') as HTMLDialogElement | null;
+  const dataEl = document.getElementById('term-data');
+  if (dialog && dataEl) {
+    const data = JSON.parse(dataEl.textContent ?? '{}') as Data;
+    const out = dialog.querySelector<HTMLElement>('.term-out')!;
+    const form = dialog.querySelector<HTMLFormElement>('.term-line')!;
+    const input = dialog.querySelector<HTMLInputElement>('#term-input')!;
+    const history: string[] = [];
+    let historyIndex = 0;
+
+    // Output helpers. Text goes in with textContent only; links are built as elements.
+    type Part = string | { text: string; href: string } | { text: string; cls: string };
+    function line(...parts: Part[]) {
+      const p = document.createElement('p');
+      for (const part of parts) {
+        if (typeof part === 'string') p.append(part);
+        else if ('href' in part) {
+          const a = document.createElement('a');
+          a.href = part.href;
+          a.textContent = part.text;
+          if (/^https?:/.test(part.href)) a.rel = 'noopener';
+          p.append(a);
+        } else {
+          const span = document.createElement('span');
+          span.className = part.cls;
+          span.textContent = part.text;
+          p.append(span);
+        }
+      }
+      out.append(p);
+    }
+    const key = (text: string) => ({ text, cls: 't-key' });
+    const dim = (text: string) => ({ text, cls: 't-dim' });
+
+    const commands: Record<string, { help: string; run: (args: string[]) => void }> = {
+      help: {
+        help: 'list commands',
+        run: () => {
+          for (const [name, c] of Object.entries(commands)) {
+            if (c.help) line(key(name.padEnd(10)), dim(c.help));
+          }
+          line(dim('Tab completes, ↑/↓ walk the history, Esc closes.'));
+        },
+      },
+      whoami: { help: 'who is this', run: () => (line(key(data.name)), line(data.role), line(dim(data.tagline))) },
+      neofetch: {
+        help: 'system info',
+        run: () => {
+          line(key(`${data.user}@${data.host}`));
+          for (const [k, v] of data.neofetch) line(key(`${k}: `), v);
+        },
+      },
+      ls: {
+        help: 'list projects (ls -l for details)',
+        run: (args) => {
+          if (args.includes('-l') || args.includes('-la')) {
+            for (const p of data.projects) line(key(p.name.padEnd(36)), dim(p.tags.join(', ')));
+          } else line(data.projects.map((p) => p.name).join('  '));
+        },
+      },
+      cat: {
+        help: 'cat <project> · read about a project',
+        run: ([name]) => {
+          const p = data.projects.find((x) => x.name.toLowerCase() === (name ?? '').toLowerCase());
+          if (!p) return line(`cat: ${name ?? ''}: No such file. Try ls.`);
+          line(key(p.title), dim(`  [${p.tags.join(', ')}]`));
+          line(p.description);
+          line({ text: p.url, href: p.url });
+        },
+      },
+      oss: {
+        help: 'open-source work',
+        run: () => {
+          line(key('GPUI (Zed)'));
+          line(data.gpui.description);
+          line({ text: data.gpui.url, href: data.gpui.url });
+          line(key('dwm patches'));
+          for (const p of data.dwm) line({ text: p.name, href: p.url }, dim(` · ${p.description}`));
+        },
+      },
+      skills: {
+        help: 'what I work with',
+        run: () => {
+          for (const g of data.skills) line(key(`${g.group}: `), g.items.join(', '));
+        },
+      },
+      contact: {
+        help: 'how to reach me',
+        run: () => {
+          line(key('email    '), { text: data.email, href: `mailto:${data.email}` });
+          line(key('github   '), { text: data.github.replace('https://', ''), href: data.github });
+          line(key('linkedin '), { text: data.linkedin.replace('https://www.', ''), href: data.linkedin });
+        },
+      },
+      cv: { help: 'open the CV', run: () => location.assign(data.cv) },
+      cd: {
+        help: `cd <section> · ${data.sections.join(', ')}`,
+        run: ([target]) => {
+          const id = (target ?? '').replace(/^[~/.]+/, '');
+          const section = id ? (data.sections.includes(id) ? document.getElementById(id) : null) : 'top';
+          if (!section) return line(`cd: no such section: ${target}`);
+          close();
+          // Closing the dialog moves focus back, which can cancel a scroll started in the same frame.
+          setTimeout(() => {
+            if (section === 'top') {
+              window.scrollTo({ top: 0 });
+              window.history.replaceState(null, '', location.pathname);
+              return;
+            }
+            section.scrollIntoView({ block: 'start' });
+            window.history.replaceState(null, '', `#${id}`);
+            // Move keyboard focus to the section too, without a second scroll.
+            if (!section.hasAttribute('tabindex')) section.setAttribute('tabindex', '-1');
+            section.focus({ preventScroll: true });
+          }, 0);
+        },
+      },
+      lang: {
+        help: `switch language (lang ${data.otherLang.code})`,
+        run: ([code]) => {
+          if (!code || code === data.otherLang.code) location.assign(data.otherLang.href);
+          else line(dim(`already in ${code}`));
+        },
+      },
+      theme: {
+        help: `theme <name> · ${Object.keys(data.themes).join(', ')}`,
+        run: ([name]) => {
+          const current = document.documentElement.dataset.theme ?? 'default';
+          if (!name) {
+            for (const t of Object.keys(data.themes)) line(t === current ? key(`* ${t}`) : `  ${t}`);
+            return;
+          }
+          if (!(name in data.themes)) return line(`theme: unknown theme: ${name}. Try theme.`);
+          if (name === 'default') delete document.documentElement.dataset.theme;
+          else document.documentElement.dataset.theme = name;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', data.themes[name]);
+          try {
+            if (name === 'default') localStorage.removeItem(data.themeKey);
+            else localStorage.setItem(data.themeKey, name);
+          } catch {
+            // Private mode: the theme still applies until the page is closed.
+          }
+          line(dim(`theme set to ${name}`));
+        },
+      },
+      clear: { help: 'clear the screen', run: () => out.replaceChildren() },
+      exit: { help: 'close the terminal', run: () => close() },
+      // Hidden from help.
+      sudo: { help: '', run: () => line(`${data.user} is not in the sudoers file. This incident will be reported.`) },
+      rm: { help: '', run: () => line('rm: nice try.') },
+      vim: { help: '', run: () => line(dim('You are already in a modal interface. Esc closes it.')) },
+      echo: { help: '', run: (args) => line(args.join(' ')) },
+      pwd: { help: '', run: () => line(`/home/${data.user}`) },
+    };
+    const aliases: Record<string, string> = { projects: 'ls', q: 'exit', quit: 'exit', about: 'whoami', ':q': 'exit' };
+
+    function run(raw: string) {
+      const text = raw.trim();
+      const echo = document.createElement('p');
+      echo.className = 't-echo';
+      echo.textContent = `${data.user}@${data.host} ~ $ ${text}`;
+      out.append(echo);
+      if (text) {
+        history.push(text);
+        historyIndex = history.length;
+        const [name, ...args] = text.split(/\s+/);
+        const command = commands[aliases[name] ?? name];
+        if (command) command.run(args);
+        else line(`${name}: command not found. Try `, key('help'), '.');
+      }
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function open() {
+      if (dialog!.open) return;
+      dialog!.showModal();
+      if (!out.childElementCount) {
+        line(dim(`Welcome to ${data.host}. Type `), key('help'), dim(' to see what you can do.'));
+      }
+      input.focus();
+    }
+    function close() {
+      dialog!.close();
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = input.value;
+      input.value = '';
+      run(value);
+    });
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        historyIndex = Math.max(0, Math.min(history.length, historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
+        input.value = history[historyIndex] ?? '';
+      } else if (event.key === 'Tab') {
+        const [head, ...rest] = input.value.split(' ');
+        const pool =
+          rest.length === 0
+            ? Object.keys(commands).filter((c) => commands[c].help)
+            : head === 'cd'
+              ? data.sections
+              : head === 'theme'
+                ? Object.keys(data.themes)
+                : head === 'cat'
+                  ? data.projects.map((p) => p.name)
+                  : [];
+        const word = rest.length ? rest[rest.length - 1] : head;
+        const matches = pool.filter((c) => c.toLowerCase().startsWith(word.toLowerCase()));
+        // With text in the line, Tab completes and never leaves the field; on an empty line it moves focus as usual.
+        if (!input.value) return;
+        event.preventDefault();
+        if (matches.length === 0) return;
+        if (matches.length === 1) {
+          input.value = rest.length ? `${head} ${matches[0]}` : `${matches[0]} `;
+        } else line(dim(matches.join('  ')));
+      } else if (event.key === 'l' && event.ctrlKey) {
+        event.preventDefault();
+        out.replaceChildren();
+      }
+    });
+
+    dialog.querySelector('.term-close')?.addEventListener('click', close);
+    // A click on the backdrop (outside the window) closes it too.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+    document.querySelectorAll('[data-open-term]').forEach((b) => b.addEventListener('click', open));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== ':' || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
+      const el = event.target;
+      if (el instanceof Element && el.closest('input, textarea, select, [contenteditable]')) return;
+      event.preventDefault();
+      open();
+    });
+  }
+</script>

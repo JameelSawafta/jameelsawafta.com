@@ -1,0 +1,38 @@
+---
+import { neofetch } from '../content/site';
+import { archLogo } from '../lib/archLogo';
+
+const logo = archLogo;
+
+const title = `${neofetch.user}@${neofetch.host}`;
+---
+
+<figure class="panel neofetch" lang="en" dir="ltr">
+  <p class="nf-prompt" aria-hidden="true">
+    <span class="nf-ps1">~ $</span> neofetch
+  </p>
+  <div class="nf-body">
+    <pre class="nf-logo" aria-hidden="true">{logo}</pre>
+    <div class="nf-info">
+      <p class="nf-title">
+        <span>{neofetch.user}</span>@<span>{neofetch.host}</span>
+      </p>
+      <p class="nf-rule" aria-hidden="true">
+        {'-'.repeat(title.length)}
+      </p>
+      <dl>
+        {neofetch.rows.map(([key, value]) => (
+          <div>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="nf-colors" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, i) => (
+          <span class={`c${i}`} />
+        ))}
+      </p>
+    </div>
+  </div>
+</figure>

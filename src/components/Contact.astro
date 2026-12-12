@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
 import { profile, type Lang } from '../content/site';
 import { ui } from '../content/ui';
+import { cvPath } from '../lib/paths';
 import { rich } from '../lib/bidi';
 
 interface Props {
@@ -31,8 +32,8 @@ const s = ui[lang];
         <Icon name="github" size={16} />
         {s.contact.github}
       </a>
-      <a class="btn btn-ghost" href={profile.cv} download>
-        <Icon name="download" size={16} />
+      <a class="btn btn-ghost" href={cvPath(lang)}>
+        <Icon name="file" size={16} />
         {s.contact.cv}
       </a>
     </div>

@@ -10,6 +10,7 @@ import Skills from './Skills.astro';
 import Experience from './Experience.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
+import Terminal from './Terminal.astro';
 import type { Lang } from '../content/site';
 
 interface Props {
@@ -32,4 +33,5 @@ const { lang } = Astro.props;
     <Contact lang={lang} />
   </main>
   <Footer lang={lang} />
+  <Terminal lang={lang} />
 </Layout>

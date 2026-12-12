@@ -4,6 +4,7 @@ import photo from '../assets/jameel.jpg';
 import Icon from './Icon.astro';
 import { profile, type Lang } from '../content/site';
 import { ui } from '../content/ui';
+import { cvPath } from '../lib/paths';
 import { rich } from '../lib/bidi';
 
 interface Props {
@@ -31,8 +32,8 @@ const s = ui[lang];
         {s.hero.viewWork}
         <Icon name="arrowDown" size={16} />
       </a>
-      <a class="btn btn-ghost" href={profile.cv} download>
-        <Icon name="download" size={16} />
+      <a class="btn btn-ghost" href={cvPath(lang)}>
+        <Icon name="file" size={16} />
         {s.hero.cv}
       </a>
       <div class="hero-socials">

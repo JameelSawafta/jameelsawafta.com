@@ -9,16 +9,24 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import type { Lang } from '../content/site';
 import { ui } from '../content/ui';
+import { pagePath } from '../lib/paths';
+import { THEME_KEY, themes } from '../lib/themes';
 
 interface Props {
   lang: Lang;
+  /** Path below the language root, e.g. "cv/". Empty for the home page. */
+  page?: string;
+  title?: string;
+  description?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, page = '', title, description } = Astro.props;
 const s = ui[lang];
 const site = Astro.site!;
-const paths = { en: '/', ar: '/ar/' };
+const paths = { en: pagePath('en', page), ar: pagePath('ar', page) };
 const canonical = new URL(paths[lang], site).href;
+const metaTitle = title ?? s.metaTitle;
+const metaDescription = description ?? s.metaDescription;
 const ogImage = new URL('/og.png', site).href;
 ---
 
@@ -27,19 +35,29 @@ const ogImage = new URL('/og.png', site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{s.metaTitle}</title>
-    <meta name="description" content={s.metaDescription} />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={new URL(paths.en, site).href} />
     <link rel="alternate" hreflang="ar" href={new URL(paths.ar, site).href} />
     <link rel="alternate" hreflang="x-default" href={new URL(paths.en, site).href} />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b0d10" />
+    <script is:inline define:vars={{ themes, key: THEME_KEY }}>
+      // Apply a theme chosen in the terminal before first paint (no flash of the default colours).
+      try {
+        const name = localStorage.getItem(key);
+        if (name && name !== 'default' && name in themes) {
+          document.documentElement.dataset.theme = name;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themes[name].bg);
+        }
+      } catch {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={s.metaTitle} />
-    <meta property="og:description" content={s.metaDescription} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
