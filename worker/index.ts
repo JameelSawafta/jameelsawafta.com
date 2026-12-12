@@ -1,7 +1,7 @@
 /**
  * Cloudflare Worker in front of the static site in ./dist.
  *
- * - Redirects www.jameelsawafta.com to the apex (301), keeping path and query.
+ * - Redirects www.jameelsawafta.com and plain http to https://jameelsawafta.com (301), keeping path and query.
  * - Serves everything else from the static assets, adding security and cache headers.
  */
 interface Env {
@@ -22,8 +22,10 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.hostname === `www.${APEX}`) {
+    // One hop to the canonical origin: https + apex.
+    if (url.hostname === `www.${APEX}` || (url.protocol === 'http:' && url.hostname === APEX)) {
       url.hostname = APEX;
+      url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
 

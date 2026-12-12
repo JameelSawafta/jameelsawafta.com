@@ -53,7 +53,7 @@ npm run format       # prettier
 The Worker (`worker/index.ts`, configured in `wrangler.jsonc`):
 
 - serves `dist/` as static assets, with `404.html` for unknown paths;
-- redirects `www.jameelsawafta.com` to `https://jameelsawafta.com` (301, path and query kept);
+- redirects `www.jameelsawafta.com` and plain `http://` to `https://jameelsawafta.com` (301, path and query kept);
 - adds security headers and long-lived caching for the fingerprinted files in `/_astro/`.
 
 `jameelsawafta.com` and `www.jameelsawafta.com` are attached as Workers Custom Domains: Cloudflare creates their DNS records on the first deploy. No other DNS record is touched (MX, SPF, the `cf2024-1._domainkey` DKIM record and the `lifeos` tunnel stay as they are).
