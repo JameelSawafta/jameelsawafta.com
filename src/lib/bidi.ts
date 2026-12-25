@@ -3,7 +3,7 @@ import type { Lang } from '../content/site';
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// A run of Latin "words" (C#, .NET, ASP.NET Core, Restaurant365, Foothill / Restaurant365 ...).
+// A run of Latin "words" (C#, .NET, ASP.NET Core, Foothill Technology Solutions ...).
 // Trailing sentence punctuation is left outside so it lands on the correct side in RTL text.
 const word = String.raw`\.?[A-Za-z0-9][A-Za-z0-9#+.\-]*[A-Za-z0-9#+]|\.?[A-Za-z0-9]`;
 const run = new RegExp(String.raw`(?:${word})(?:(?:\s+|\s*/\s*)(?:${word}))*`, 'g');

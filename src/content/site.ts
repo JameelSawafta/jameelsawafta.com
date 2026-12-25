@@ -44,8 +44,8 @@ export const profile = {
 
 /** Short professional summary used at the top of the CV page (/cv, English only). */
 export const cvSummary: T = {
-  en: 'Software engineer at Foothill Technology Solutions (Restaurant365 client), building production backend services with C#, .NET, Java, Spring Boot and PostgreSQL, and Model Context Protocol (MCP) integrations for AI tools. Open-source contributor to GPUI, the UI framework behind the Zed editor, and author of three published dwm patches. Arch Linux user focused on Rust and systems programming.',
-  ar: `مهندس برمجيات في Foothill Technology Solutions لصالح Restaurant365، أطوّر خدمات خلفية تعمل في بيئة الإنتاج باستخدام C# و${LRM}.NET وJava وSpring Boot وPostgreSQL، وتكاملات Model Context Protocol (MCP) لأدوات الذكاء الاصطناعي. مساهم في GPUI، إطار الواجهات الذي بُني عليه محرر Zed، ومؤلف ثلاث إضافات منشورة لـdwm. أستخدم Arch Linux وأركّز على Rust وبرمجة الأنظمة.`,
+  en: 'Software engineer at Foothill Technology Solutions, building production backend services with C#, .NET, Java, Spring Boot and PostgreSQL, and Model Context Protocol (MCP) integrations for AI tools. Open-source contributor to GPUI, the UI framework behind the Zed editor, and author of three published dwm patches. Arch Linux user focused on Rust and systems programming.',
+  ar: `مهندس برمجيات في Foothill Technology Solutions، أطوّر خدمات خلفية تعمل في بيئة الإنتاج باستخدام C# و${LRM}.NET وJava وSpring Boot وPostgreSQL، وتكاملات Model Context Protocol (MCP) لأدوات الذكاء الاصطناعي. مساهم في GPUI، إطار الواجهات الذي بُني عليه محرر Zed، ومؤلف ثلاث إضافات منشورة لـdwm. أستخدم Arch Linux وأركّز على Rust وبرمجة الأنظمة.`,
 };
 
 export const bio: T[] = [
@@ -54,8 +54,8 @@ export const bio: T[] = [
     ar: 'أنا مهندس برمجيات من طوباس في فلسطين. أبني أنظمة خلفية (Backend) لبرمجيات تعمل في بيئة الإنتاج، ومؤخراً التكاملات التي تتيح لأدوات الذكاء الاصطناعي العمل مع بيانات الأعمال الحقيقية.',
   },
   {
-    en: 'At Foothill Technology Solutions I work with Restaurant365. I started on production backend services in the Payroll domain — C#, .NET, Java, Spring Boot and PostgreSQL — and I also design Model Context Protocol (MCP) integrations that let AI agents work with restaurant tools and contextual data.',
-    ar: `في Foothill Technology Solutions أعمل مع Restaurant365. بدأت بتطوير خدمات خلفية تعمل في بيئة الإنتاج ضمن مجال الرواتب (Payroll) باستخدام C# و${LRM}.NET وJava وSpring Boot وPostgreSQL، كما أصمّم تكاملات Model Context Protocol (MCP) تتيح لوكلاء الذكاء الاصطناعي التعامل مع أدوات المطاعم وبياناتها.`,
+    en: 'At Foothill Technology Solutions I started on production backend services in the Payroll domain — C#, .NET, Java, Spring Boot and PostgreSQL — and I also design Model Context Protocol (MCP) integrations that let AI agents work with business tools and contextual data.',
+    ar: `في Foothill Technology Solutions بدأت بتطوير خدمات خلفية تعمل في بيئة الإنتاج ضمن مجال الرواتب (Payroll) باستخدام C# و${LRM}.NET وJava وSpring Boot وPostgreSQL، كما أصمّم تكاملات Model Context Protocol (MCP) تتيح لوكلاء الذكاء الاصطناعي التعامل مع أدوات العمل وبياناتها.`,
   },
   {
     en: 'Outside work I live in Linux: Arch with dwm, three patches of mine published on suckless.org, and a growing love for Rust and systems programming — most recently through contributions to GPUI, the GPU-accelerated UI framework behind the Zed editor.',
@@ -260,20 +260,20 @@ export const experience: TimelineItem[] = [
     kind: 'work',
     title: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     org: { en: 'Foothill Technology Solutions', ar: 'Foothill Technology Solutions' },
-    meta: { en: 'Restaurant365 client · Remote', ar: 'لصالح Restaurant365 · عن بُعد' },
+    meta: { en: 'Remote', ar: 'عن بُعد' },
     period: { en: 'Aug 2024 – Present', ar: 'آب 2024 – الآن' },
     points: [
       {
-        en: 'Grew from a backend engineering internship into a full software engineering role supporting Restaurant365.',
-        ar: 'تدرّجت من تدريب في هندسة الأنظمة الخلفية إلى دور مهندس برمجيات كامل يدعم Restaurant365.',
+        en: 'Grew from a backend engineering internship into a full software engineering role.',
+        ar: 'تدرّجت من تدريب في هندسة الأنظمة الخلفية إلى دور مهندس برمجيات كامل.',
       },
       {
         en: 'Built and maintained production services in the Payroll domain with C#, .NET, ASP.NET Core, Java, Spring Boot, PostgreSQL and EF Core.',
         ar: `طوّرت وصنت خدمات إنتاجية في مجال الرواتب باستخدام C# و${LRM}.NET وASP.NET Core وJava وSpring Boot وPostgreSQL وEF Core.`,
       },
       {
-        en: 'Designed Model Context Protocol (MCP) integrations that give AI applications and agents structured access to restaurant tools and data.',
-        ar: 'صمّمت تكاملات Model Context Protocol (MCP) تمنح تطبيقات الذكاء الاصطناعي ووكلاءه وصولاً منظّماً إلى أدوات المطاعم وبياناتها.',
+        en: 'Designed Model Context Protocol (MCP) integrations that give AI applications and agents structured access to business tools and data.',
+        ar: 'صمّمت تكاملات Model Context Protocol (MCP) تمنح تطبيقات الذكاء الاصطناعي ووكلاءه وصولاً منظّماً إلى أدوات العمل وبياناتها.',
       },
       {
         en: 'Worked across LLMs, data pipelines, APIs and backend services, plus code reviews, testing and production investigations in a large codebase.',
