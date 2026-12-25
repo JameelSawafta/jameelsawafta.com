@@ -260,7 +260,7 @@ export const experience: TimelineItem[] = [
     kind: 'work',
     title: { en: 'Software Engineer', ar: 'مهندس برمجيات' },
     org: { en: 'Foothill Technology Solutions', ar: 'Foothill Technology Solutions' },
-    meta: { en: 'Remote', ar: 'عن بُعد' },
+    meta: { en: 'Hybrid', ar: 'عمل هجين' },
     period: { en: 'Aug 2024 – Present', ar: 'آب 2024 – الآن' },
     points: [
       {
